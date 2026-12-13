@@ -12,9 +12,16 @@ argument-hint: "[dir1, dir2, ...]"
 3. Build a table of concepts × media and look for mismatches.
 4. Apply the rules below.
 5. Verify each finding in the source: check for aliases, generated names, external standards and length limits.
-6. Ask the user what to report: a summary table or full report; let the user switch between those two at any time 
-7. Report a summary table with two columns: lexicographically sorted problematic paths and suggested refactored paths; allow the user specify a regex on the problematic paths to show 
+6. Ask the user what to report: a summary table or full report; let the user switch between those two at any time. 
+7. Report a summary table with three columns: item number, lexicographically sorted problematic paths and suggested refactored paths; place 'how to read the table' and 'worth to know' summary paragraphs first and then the table containing a brief explanation and an example how to apply regex filters. Let user apply suggested changes by providing multiple item numbers or item number ranges. 
 8. Report by priority: location, evidence, rule (both rule number and rule name/summary), impact, options, recommendation.
+9. For each recommendation, let the user choose to apply for it. If the user chooses to apply, ask if backward compatibility should be preserved.
+10. If user askes to apply the recommendation without preserving backward compatibility, do apply the recommendation.
+11. If user askes to apply the recommendation preserving backward compatibility, assess whether this is possible.
+12. If user askes to apply the recommendation preserving backward compatibility, and it is not possible, report to the user before any changes.
+13. If user askes to apply the recommendation preserving backward compatibility, and it is possible, localize the backward compatibility-related definitions as much as possible (e.g. keep all namespace aliases in a single header); report your projected backward compatibility method to the user; if the user chooses to proceed, apply the recommendation, preserving backward compatibility.
+13. After showing whatever the user chose (summary or full report), take the user back to the choice: summary, report, or cancel.
+14. Let the user to return to the latest summary/report menu, using /mimsy keyword.  
 
 ## Rules
 1. Consider **namespacing throughout**, i.e. consider any nested delimiter-separated naming as namespacing. E.g. conceptually, in `zoology::birds::magpie().legs()[1].toes()[2]`, **zoology:birds:magpie:legs:toes** is a namespace (whether including indices or not). This is true for both code and data.
