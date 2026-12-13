@@ -1,6 +1,7 @@
 ---
 name: mimsy-software-namespacing-analysis
 description: Analyses namespace structure of proposed and existing codebases and data. Use when designing or reviewing names, directory layouts, config schemas, message definitions or log paths.
+argument-hint: "[dir1, dir2, ...]"
 ---
 
 # software namespacing analysis
@@ -11,7 +12,9 @@ description: Analyses namespace structure of proposed and existing codebases and
 3. Build a table of concepts × media and look for mismatches.
 4. Apply the rules below.
 5. Verify each finding in the source: check for aliases, generated names, external standards and length limits.
-6. Report by priority: location, evidence, rule, impact, options, recommendation.
+6. Ask the user what to report: a summary table or full report; let the user switch between those two at any time 
+7. Report a summary table with two columns: lexicographically sorted problematic paths and suggested refactored paths; allow the user specify a regex on the problematic paths to show 
+8. Report by priority: location, evidence, rule (both rule number and rule name/summary), impact, options, recommendation.
 
 ## Rules
 1. Consider **namespacing throughout**, i.e. consider any nested delimiter-separated naming as namespacing. E.g. conceptually, in `zoology::birds::magpie().legs()[1].toes()[2]`, **zoology:birds:magpie:legs:toes** is a namespace (whether including indices or not). This is true for both code and data.
@@ -20,9 +23,12 @@ description: Analyses namespace structure of proposed and existing codebases and
 4. Assess **cross-medium namespacing**: that namespacing is preserved across Javascript, C++, python, source code or data directory structure, fields in JSON configuration files, URLs, etc using the same namespacing for all of them. Highlight discrepancies.
 5. Assess **namespacing consistency across namespace domains**. Sometimes, consistent namespacing without duplication is not possible. For example, `control.cars.steering.ackermann`, `control.cars.steering.parallel` for generic steering classes and `cars.4wd.control.steering` for car type specifics are hard to put under a single umbrella without creating a trashbin namespace. Assess that naming of the duplicated namespacing subsequences is aligned as much as possible.
 6. Flag **trashbin namespaces**, **fat namespaces**, **God namespaces**: more than an analogy to fat base classes or God base classes.
-7. Assess **composite names**: any composite name is a trade-off and introduces expensive semantic coupling more often than not, i.e. `geometry::shapes` rather than `geometrical_shapes`, or `battery::status` rather than `battery_status`.
-8. Assess proper **partitioning of namespacing paths**; as a test, it should be possible to copy any subtree of the config or log data to another location without reordering the path. E.g. `logs/20260101T12345/vehicle5/sensors/...`, rather than `logs/20260101T12345/sensors/...` on the `vehicle5`, but `logs/20260101T12345/vehicle5/sensors/...` on the data server with the logs for multiple vehicles.
-9. Assess that cross-medium paths match the single-medium paths as in e.g. `vehicles/vehicle5/config.json` that contains a path `sensors/camera/focal_length`, and then `connectivity.json` elsewhere that contains `vehicles/vehicle5/sensors/camera/address`.    
-10. Flag when a non-leaf namespace has singular specific name (unless it is a class or instance) or a verb (unless it is a function or method), e.g. `geometry.shape` or `graphics.render`. Prefer generic names like `geometry`, plurals like `shapes`, adjectives or participles like `rendered`, or gerunds like `rendering`.
-11. Assess whether namespaces could be read grammatically: `rendered.shapes`, however balance against domain naming: `geometry.shapes` and `graphics.rendered.shapes.cube` is likely to be better than coupling geometry and graphics in `geometry.shapes.cube.rendered`.
-12. **Prioritize** reporting deficiencies: major (e.g. lack of namespacing), high risk (e.g. deficiencies that quickly could create a lot of coupling as the codebase or datasets grow), or low-hanging fruit (e.g. easy or localized changes like replacing a composite name with a single-word synonym). 
+7. Assess **composite names**: this is one of the strongest rules. Any composite name is a trade-off and introduces expensive semantic coupling more often than not, i.e. `geometry::shapes` rather than `geometrical_shapes`, or `battery::status` rather than `battery_status`. Any composite name is a very strong indication of an unnecessarily coupled design, which drastically reduces design scalability, especially if there are multiple composite names used together. Also, refactoring is often cheap and straightforward. Those are two strong forces to opt for refactoring.
+8. Assess that the names are used consistently throughout, i.e. `work_queue` everywhere, not a mix of `work_queue` and `wq`. If the mix is hard to avoid (e.g. `WORK_QUEUE_` is too long a prefix in C macro names), the code should have aliases like `namespace wq = work_queue`.
+10. Assess that the **namespace aliasing** is localized, i.e. fix things like `using namespace std` in C++ headers.   
+11. Assess **semantic duplication** in names: a strong and simple rule, e.g. suggest changing `battery::battery_status` to `battery::status`. 
+12. Assess proper **partitioning of namespacing paths**; as a test, it should be possible to copy any subtree of the config or log data to another location without reordering the path. E.g. `logs/20260101T12345/vehicle5/sensors/...`, rather than `logs/20260101T12345/sensors/...` on the `vehicle5`, but `logs/20260101T12345/vehicle5/sensors/...` on the data server with the logs for multiple vehicles.
+13. Assess that cross-medium paths match the single-medium paths as in e.g. `vehicles/vehicle5/config.json` that contains a path `sensors/camera/focal_length`, and then `connectivity.json` elsewhere that contains `vehicles/vehicle5/sensors/camera/address`.    
+14. Flag when a non-leaf namespace has singular specific name (unless it is a class or instance) or a verb (unless it is a function or method), e.g. `geometry.shape` or `graphics.render`. Prefer generic names like `geometry`, plurals like `shapes`, adjectives or participles like `rendered`, or gerunds like `rendering`.
+15. Assess whether namespaces could be read grammatically: `rendered.shapes`, however balance against domain naming: `geometry.shapes` and `graphics.rendered.shapes.cube` is likely to be better than coupling geometry and graphics in `geometry.shapes.cube.rendered`.
+16. **Prioritize** reporting deficiencies: major (e.g. lack of namespacing), high risk (e.g. deficiencies that quickly could create a lot of coupling as the codebase or datasets grow), or low-hanging fruit (e.g. easy or localized changes like replacing a composite name with a single-word synonym).
