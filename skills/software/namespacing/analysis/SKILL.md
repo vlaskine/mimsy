@@ -2,6 +2,10 @@
 name: mimsy-software-namespacing-analysis
 description: Analyses namespace structure of proposed and existing codebases and data. Use when designing or reviewing names, directory layouts, config schemas, message definitions or log paths.
 argument-hint: "[dir1, dir2, ...]"
+license: BSD-3-Clause
+metadata:
+  author: vsevolod vlaskine
+  copyright: copyright (c) 2026 vsevolod vlaskine
 ---
 
 # software namespacing analysis
