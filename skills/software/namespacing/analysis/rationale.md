@@ -1,5 +1,20 @@
 # Rationale
 
+Clean code and ubiquitous language (Evans, 2003) are well-acknowledged and well-researched concepts in software engineering. There are hundreds of recipes and best practices, however the majority of codebases still suffer from poor naming and namespacing. This leads to the design and code, which are unstructured, semantically ambiguous, hard to understand, coupled, and hence error-prone, hard to maintain, hard to expand, or unnecessarily overfit to specific use cases and thus missing design, reuse, and growth opportunities.
+
+By namespacing, I mean ... cross-domain ...
+
+Methodologies like Domain Driven Design (Evans, 2003) focus on clear language, especially at the problem domain level. However, 
+
+Implementation level: too low level.
+
+...
+
+teenager's bedroom
+
+...
+
+
 ## References
 
 ### Naming research
