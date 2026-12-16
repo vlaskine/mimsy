@@ -4,17 +4,15 @@ Clean code and ubiquitous language (Evans, 2003) are well-acknowledged and well-
 
 By namespacing, I mean not only C++ namespaces, but any mechanisms that organise code or data in tree-like structures: dotted module paths in python, paths in JSON, file system paths, URLs, etc. In a word, namespacing is simply about semantic scoping that makes sense to the users of a scope and developers.
 
-deficiencies: lack of namespacing, inconsistent/poor naming, dealing with cross-tree namespacing.
+Methodologies like Domain Driven Design (Evans, 2003) focus on clear language, especially at the problem domain level. However, this domain discipline rarely is conceptualised, devised, and maintained throughout to the bottom of the code or data, where in the thick of it, the users/subject-matter experts and the developers often are the same software engineers or teams. There are many best practices and patterns focused on specifics of good naming (refs!), but they often are relatively fragmented in solving specific problems and may not present a wholistic - and yet decoupled - picture of how various namespaces, scopes, and domains are organized, what they express, and how they interact with each other.
 
-Methodologies like Domain Driven Design (Evans, 2003) focus on clear language, especially at the problem domain level. However, this domain discipline rarely is conceptualised, devised, and maintained throughout to the bottom of the code or data, where in the thick of it, the users/subject-matter experts and the developers often are the same software engineers or teams. There are many best practices and patterns focused on specifics of good naming (refs!), but they rarely ...
+To name a few basic problems, too often, in day-to-day practice, namespaces become heavily contaminated by unrelated concepts. For example, as it often happens in the embedded code (I cannot tell why), everything sits in the same scope with no namespacing at all. Names get coupled by composite naming like `server_status` class rather than `server::status`, the former making the `server` and `server_status` classes unrelated. Or harmful unit decorators like `timeout_ms`, which look like they guard against a human mistake, but functionally they don't - a system-wide unit convention (e.g. ISO) would do a much better job. Namespaces are inconsistently formed across domains, `motor_registry::vehicles` but `traffic::control::cars` as a basic example.
+
+This lax approach often gets justified by a higher development speed: weirdly, mess is easier to manage. The answer is perhaps that doing things orderly requires extra cognitive load that may distract from the problem at hand. (Orderly development also requires specific skills.) Namespacing is actually great for that: it creates partitioned semantic spaces in which one can do whatever she wants. That's why "teenager's bedroom", not "teenager's three-storey house". Also, the designer may say that she still does not know what she is designing and thus needs a clean slate. But that's what namespacing helps to narrow down and compartmentalise - work out what is it that we are trying to create.   
 
 ...
 
 formal, (only basic PV-VP) conceptual checks 
-
-...
-
-teenager's bedroom
 
 ...
 
