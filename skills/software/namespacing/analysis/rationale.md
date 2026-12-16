@@ -2,13 +2,11 @@
 
 Clean code and ubiquitous language (Evans, 2003) are well-acknowledged and well-researched concepts in software engineering. There are hundreds of recipes and best practices, however the majority of codebases still suffer from poor naming and namespacing. This leads to the design, code, and data, which are unstructured, semantically ambiguous, hard to understand, coupled, and hence error-prone, hard to maintain, hard to evolve, or unnecessarily overfit to specific use cases and thus missing design, reuse, and growth opportunities.
 
-By namespacing, I mean not only C++ namespaces, but any mechanisms that organise code or data in tree-like structures: module paths in python, paths in JSON ..., file system paths, URLs, ... In a word, semantic scoping ...
+By namespacing, I mean not only C++ namespaces, but any mechanisms that organise code or data in tree-like structures: dotted module paths in python, paths in JSON, file system paths, URLs, etc. In a word, namespacing is simply about semantic scoping that makes sense to the users of a scope and developers.
 
 deficiencies: lack of namespacing, inconsistent/poor naming, dealing with cross-tree namespacing.
 
-Methodologies like Domain Driven Design (Evans, 2003) focus on clear language, especially at the problem domain level. However, 
-
-Implementation level: too low level.
+Methodologies like Domain Driven Design (Evans, 2003) focus on clear language, especially at the problem domain level. However, this domain discipline rarely is conceptualised, devised, and maintained throughout to the bottom of the code or data, where in the thick of it, the users/subject-matter experts and the developers often are the same software engineers or teams. There are many best practices and patterns focused on specifics of good naming (refs!), but they rarely ...
 
 ...
 
