@@ -29,7 +29,7 @@ metadata:
 
 1. **Project or user style guides take precedence** over these rules; when they conflict, flag the conflict and follow the user's instruction.
 2. **Balance design considerations**: If any of the following rules of thumb are violated, highlight, offer refactoring options, recommend the option that is most appropriate in your view based on the design and use forces. However, usage and design considerations may win over perfect namespacing.
-3. **We cannot change what we don't own**: We may not be able to change the external interfaces. Highlight them, but don't try to refactor. The user may not be able to change the API or data model of an external library or service, however sometimes the interfaces may be negotiated with the clients or partners. Flag and the user decide what is possible.
+3. **We cannot change what we don't own**: The user may not be able to change the external interfaces. Highlight those, but don't try to refactor. The user may not be able to change the API or data model of an external library or service; however, sometimes the interfaces may be negotiated with the clients or partners. Flag those problems and let the user decide what is possible.
 
 ## Rules
 
