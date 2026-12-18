@@ -1,6 +1,6 @@
 ---
 name: mimsy-software-namespacing-analysis
-description: Analyses namespace structure of proposed and existing codebases and data. Use when designing or reviewing names, directory layouts, config schemas, message definitions or log paths.
+description: Analyses namespace structure of proposed and existing codebases and data. Suggests consistent naming and namespacing throughout the code and data. Use for design, reviews, evaluation and refactoring of names, namespaces, modules, directory layouts, config schemas, message definitions or log paths.
 argument-hint: "[dir1, dir2, not dir3, regex4, glob5, ...]"
 license: BSD-3-Clause
 metadata:
