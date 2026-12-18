@@ -1,6 +1,6 @@
 # Rationale
 
-Clean code (Martin, 2008) and ubiquitous language (Evans, 2003) are well-acknowledged concepts in software engineering. There are hundreds of recipes and best practices; however, the majority of codebases still suffer from poor naming and namespacing. This leads to design, code and data that are unstructured, semantically ambiguous, hard to understand, coupled, and hence error-prone, hard to maintain, hard to evolve, or unnecessarily overfit to specific use cases and thus missing design, reuse, and growth opportunities.
+Clean code (Martin, 2008) and ubiquitous language (Evans, 2003) are well-acknowledged concepts in software engineering. There are hundreds of recipes and best practices; however, a large number of codebases still suffer from poor naming and namespacing. (I won't back up this assertion here, because my goal is to improve *your* codebase.) Poor namespacing leads to design, code and data that are unstructured, semantically ambiguous, hard to understand, coupled, and hence error-prone, hard to maintain, hard to evolve, or unnecessarily overfit to specific use cases and thus missing design, reuse, and growth opportunities.
 
 By namespacing, I mean not only C++ namespaces, but any mechanisms that organise code or data in tree-like structures: dotted module paths in Python, paths in JSON, file system paths, URLs, etc. In a word, namespacing is simply about semantic scoping that makes sense to the users of a scope and developers.
 
