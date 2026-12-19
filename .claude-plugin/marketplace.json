@@ -1,0 +1,12 @@
+{
+  "name": "mimsy",
+  "owner": { "name": "Vsevolod Vlaskine" },
+  "description": "AI agent skills by Vsevolod Vlaskine.",
+  "plugins": [
+    {
+      "name": "mimsy",
+      "source": "./",
+      "description": "AI skills for software design: namespacing analysis of code and data."
+    }
+  ]
+}
