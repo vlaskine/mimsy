@@ -1,9 +1,9 @@
 {
   "name": "mimsy",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "AI skills for software design: namespacing analysis of code and data.",
   "author": { "name": "Vsevolod Vlaskine" },
-  "homepage": "https://gitlab.com/orthographic/mimsy",
+  "homepage": "https://github.com/vlaskine/mimsy",
   "repository": "https://gitlab.com/orthographic/mimsy",
   "license": "BSD-3-Clause",
   "keywords": ["naming", "namespacing", "software design", "refactoring"],
