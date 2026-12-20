@@ -38,11 +38,7 @@ Schankin, A., Berger, A., Holt, D. V., Hofmeister, J. C., Riedel, T., & Beigl, M
 
 Hofmeister, J., Siegmund, J., & Holt, D. V. (2017). Shorter identifier names take longer to comprehend. In *2017 IEEE 24th International Conference on Software Analysis, Evolution and Reengineering (SANER)* (pp. 217–227). IEEE. https://doi.org/10.1109/SANER.2017.7884623
 
-> Relevant to abbreviations and aliases (e.g., `wq` for `work_queue`).
-
 Page-Jones, M. (1992). Comparing techniques by means of encapsulation and connascence. *Communications of the ACM, 35*(9), 147–151. https://doi.org/10.1145/130994.131004
-
-> Origin of connascence. Connascence of name: components coupled by agreeing on a name. Frames names as coupling, which underlies cross-medium namespacing.
 
 ## Naming guidelines in industry
 
@@ -50,11 +46,7 @@ HiveMQ. (n.d.). *Unified namespace*. Retrieved December 18, 2026, from https://w
 
 Manditereza, K. (2026, February 22). Designing your UNS semantic information hierarchy. *HiveMQ Blog*. https://hivemq.com/blog/designing-your-uns-semantic-information-hierarchy
 
-> The "unified namespace" term in industrial IoT: a single ISA-95-based topic hierarchy. Related idea, different scope; reason this skill says "namespacing throughout".
-
 Rust Clippy Developers. (n.d.). *item_name_repetitions.rs* [Source code; lints `module_name_repetitions`, `enum_variant_names`, `module_inception`]. GitHub. Retrieved December 18, 2026, from https://github.com/rust-lang/rust-clippy/blob/master/clippy_lints/src/item_name_repetitions.rs
-
-> Mechanised semantic duplication check: `io::Error`, not `io::IoError`.
 
 ## Software design and comparable agent skills
 
@@ -62,14 +54,9 @@ Berg, P. R. (n.d.). *naming-refactor* [Computer software]. Skillselion. Retrieve
 
 citypaul. (n.d.). *ubiquitous-language* [Computer software]. GitHub. Retrieved December 18, 2026, from https://github.com/citypaul/.dotfiles/blob/main/claude/.claude/skills/ubiquitous-language/SKILL.md
 
-> Glossary as naming authority; rename freely inside a bounded context, version published names (APIs, events, schemas) deliberately.
-
 CodeAlive-AI. (n.d.-a). *Naming audit protocol* [Computer software]. GitHub. Retrieved December 18, 2026, from https://github.com/CodeAlive-AI/awesome-agent-skills/blob/main/skills/ubiquitous-language/references/naming-audit.md
 
 CodeAlive-AI. (n.d.-b). *ubiquitous-language* [Computer software]. GitHub. Retrieved December 18, 2026, from https://github.com/CodeAlive-AI/awesome-agent-skills/blob/main/skills/ubiquitous-language/README.md
 
-> Glossary-based; 8 checks including synonym drift, polysemy and translation chain. Overlaps consistent naming and cross-medium namespacing; vocabulary rather than structure.
-
 s977043. (n.d.). *ubiquitous-language-naming* [Computer software]. GitHub. Retrieved December 18, 2026, from https://github.com/s977043/river-review/blob/main/skills/midstream/ubiquitous-language-naming/SKILL.md
 
-> Part of river-review. Diff-only review with explicit false-positive guards.
